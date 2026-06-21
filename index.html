@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <title>Cryptography Visualization Pro</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header>
+  <h1>🔐 Cryptography Visualization System</h1>
+  <p>Simetris • Asimetris • End-to-End Encryption</p>
+</header>
+
+<nav>
+  <button onclick="showPanel('simetris')">Simetris</button>
+  <button onclick="showPanel('asimetris')">Asimetris</button>
+  <button onclick="showPanel('e2ee')">End-to-End</button>
+</nav>
+
+<main>
+
+<!-- ================= SIMETRIS ================= -->
+<section id="simetris" class="panel active">
+  <h2>🔐 Symmetric Encryption</h2>
+  <p class="desc">
+    Pengirim dan penerima menggunakan <b>kunci yang sama</b>.
+    Kunci dapat diganti kapan saja.
+  </p>
+
+  <div class="keys">
+    <div class="key-box">
+      <span>🔑 Kunci Pengirim</span>
+      <input id="symKeySender" value="SECRET-KEY">
+    </div>
+    <div class="key-box">
+      <span>🔑 Kunci Penerima</span>
+      <input id="symKeyReceiver" value="SECRET-KEY">
+    </div>
+  </div>
+
+  <div class="flow">
+    <div class="card">
+      <h3>👤 Pengirim</h3>
+      <input id="symPlain" placeholder="Pesan asli">
+      <button onclick="encryptSym()">Enkripsi</button>
+    </div>
+
+    <div class="arrow">➡️</div>
+
+    <div class="card cipher">
+      <h3>🔒 Cipher</h3>
+      <textarea id="symCipher" readonly></textarea>
+    </div>
+
+    <div class="arrow">➡️</div>
+
+    <div class="card">
+      <h3>👤 Penerima</h3>
+      <button onclick="decryptSym()">Dekripsi</button>
+      <textarea id="symResult"></textarea>
+    </div>
+  </div>
+</section>
+
+<!-- ================= ASIMETRIS ================= -->
+<section id="asimetris" class="panel">
+  <h2>🔑 Asymmetric Encryption (Ephemeral Key)</h2>
+  <p class="desc">
+    Setiap pesan menggunakan <b>public & private key baru</b>.
+  </p>
+
+  <div class="keys">
+    <div class="key-box">
+      <span>🔓 Public Key</span>
+      <input id="publicKey" readonly>
+    </div>
+    <div class="key-box danger">
+      <span>🔐 Private Key (Penerima)</span>
+      <input id="privateKey" readonly>
+    </div>
+  </div>
+
+  <div class="flow">
+    <div class="card">
+      <h3>👤 Pengirim</h3>
+      <input id="asymPlain" placeholder="Pesan rahasia">
+      <button onclick="encryptAsym()">Enkripsi (Generate Key)</button>
+    </div>
+
+    <div class="arrow">➡️</div>
+
+    <div class="card cipher">
+      <h3>🔒 Cipher</h3>
+      <textarea id="asymCipher" readonly></textarea>
+    </div>
+
+    <div class="arrow">➡️</div>
+
+    <div class="card">
+      <h3>👤 Penerima</h3>
+      <button onclick="decryptAsym()">Dekripsi</button>
+      <textarea id="asymResult"></textarea>
+    </div>
+  </div>
+</section>
+
+<!-- ================= END TO END ================= -->
+<section id="e2ee" class="panel">
+  <h2>🔒 End-to-End Encryption (Forward Secrecy)</h2>
+  <p class="desc">
+    <b>Session key berubah setiap pesan</b>.
+    Server tidak memiliki kunci.
+  </p>
+
+  <div class="keys">
+    <div class="key-box">
+      <span>🔑 Session Key (Pengirim)</span>
+      <input id="eKeySender" readonly>
+    </div>
+    <div class="key-box danger">
+      <span>🔑 Session Key (Penerima)</span>
+      <input id="eKeyReceiver" readonly>
+    </div>
+  </div>
+
+  <div class="flow">
+    <div class="card">
+      <h3>👤 Pengirim</h3>
+      <input id="ePlain" placeholder="Pesan E2EE">
+      <button onclick="sendE2EE()">Enkripsi & Kirim</button>
+      <textarea id="eCipherSender" readonly></textarea>
+    </div>
+
+    <div class="arrow">➡️</div>
+
+    <div class="card server">
+      <h3>🖥️ Server</h3>
+      <textarea id="eServer" readonly></textarea>
+      <small>Tidak tahu kunci</small>
+    </div>
+
+    <div class="arrow">➡️</div>
+
+    <div class="card">
+      <h3>👤 Penerima</h3>
+      <button onclick="receiveE2EE()">Dekripsi</button>
+      <textarea id="eResult"></textarea>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<script src="script.js"></script>
+</body>
+</html>
